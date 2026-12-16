@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<title>このレジを作った依頼文 | cafe3104（デモ）</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<p class="demo-bar">デモ版です。実際の支払いは行われません。</p>
+<header class="site-header">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="site-header-inner">
+    <a class="brand" href="../" aria-label="cafe3104 メニューへ">
+      <span class="brand-cafe">Cafe</span>
+      <span class="brand-num">31<span class="brand-zero"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.5H11L10 22l9.5-12H13l.5-8Z" fill="currentColor"/></svg></span>4</span>
+    </a>
+    <span class="tagline">Tokyo Bitcoin Base</span>
+  </div>
+</header>
+<main>
+  <p class="eyebrow">Prompt</p>
+  <h1>このレジを作った依頼文</h1>
+  <p class="prompt-lead">本物のレジ（BTCPay Server と Polar の regtest につなぐ版）を作るときに、AI に最初に渡した依頼文です。原文のまま載せています。RPC のユーザー名とパスワードは Polar の初期値で、手元の regtest でだけ使うものです。</p>
+  <pre class="prompt-text"># やりたいこと
+Tokyo Bitcoin Base のカフェ「cafe3104」のメニューを、Lightning で買えるシンプルなレジを作りたい。
+支払いの受け付けは BTCPay Server に任せ、それを手元の Polar（regtest）につなぐ。
+本番のビットコイン（mainnet）は絶対に使わない。regtest だけで完結させること。
+
+# 進め方
+- 2つのフェーズに分けて、1ステップずつ進めること
+- フェーズ1の「完了の条件」を私が確かめるまで、フェーズ2に進まないこと
+- 各ステップで、「動いたか」を確かめるコマンドや画面を示すこと
+- 分からない値は推測しないで、私に聞くこと
+
+# 今の環境
+- OS：Mac
+- Docker：インストール済み
+- Polar のネットワークが起動している
+  - Bitcoin Core：backend1（alice がつながっている）、backend2（bob がつながっている）
+  - LND：alice と bob。alice → bob のチャネルが開いていて、alice 側に残高がある
+- BTCPay は bob の LND で支払いを受け取る。チェーンの情報も bob と同じ backend2 から取る
+- 支払うのは Polar の alice
+
+# Polar の値
+初期値で埋めてある。違っていたら、Polar の「接続」タブの値に直すこと。
+
+## backend2（Bitcoin Core）
+- RPC：127.0.0.1:18444
+- RPC のユーザー名：polaruser
+- RPC のパスワード：polarpass
+- P2P のポート：19445
+
+## bob（LND）
+- REST：https://127.0.0.1:8083
+- admin macaroon と TLS 証明書は、あなた（AI）がコマンドで取ってくること
+  - 場所：Polar の bob の「接続」タブに表示されるファイルパス
+    （例：~/.polar/networks/&lt;番号&gt;/volumes/lnd/bob/ の下）
+  - macaroon は HEX に変換して使う（例：xxd -p -c 1000 admin.macaroon）
+  - 取った値は .env に入れ、画面やログには出さない
+
+---
+
+# フェーズ1：BTCPay Server を立てて Polar につなぐ
+
+## 作ってほしいもの
+1. docker-compose.yml（BTCPay Server・NBXplorer・PostgreSQL の3つ）
+   - ネットワークは regtest
+   - NBXplorer は、上の backend2 に RPC と P2P でつなぐ
+   - コンテナから PC 側の Polar に届くよう、ホスト名は host.docker.internal を使う
+     （Linux なら extra_hosts に host-gateway を足す）
+2. bob の LND につなぐための BTCPay の接続文字列
+   - 形式：type=lnd-rest;server=&lt;REST の URL&gt;;macaroon=&lt;HEX&gt;;certthumbprint=&lt;指紋&gt;
+   - REST の URL も、コンテナから届くように host.docker.internal を使う
+   - 指紋は、TLS 証明書から openssl x509 -noout -fingerprint -sha256 で出し、コロンを除いた値
+3. 起動から、ストア作成・Lightning 接続までの手順（ブラウザで何を押すか）
+4. フェーズ2で使う API キーの作り方（ブラウザで何を押すか）
+   - 権限は「invoice の作成」と「invoice の閲覧」の2つだけ
+     （btcpay.store.cancreateinvoice、btcpay.store.canviewinvoices）
+
+## 完了の条件
+- BTCPay の管理画面に入れる
+- ストアの Lightning 設定で、bob の LND が「Online」になっている
+- ストア ID と API キーが手元にある
+
+---
+
+# フェーズ2：cafe3104 のレジを作る
+
+## 使うもの
+- フェーズ1で立てた BTCPay Server、ストア ID、API キー
+- 技術：Node.js + Express、画面はふつうの HTML と CSS（ビルドなし）
+
+## メニュー
+| 商品 | 価格 |
+|---|---|
+| プルドポーク | 3,000 sats |
+| 米粉のガトーショコラ | 2,000 sats |
+
+## 画面は2つだけ
+1. メニュー画面：商品を選んで数量を決め、合計（sats）を見て「Lightningで払う」を押す
+2. 完了画面：「ご注文ありがとうございました」と注文番号を表示する
+- 支払いの画面（QR コード）は BTCPay の支払いページをそのまま使う
+
+## 動き
+1. 「Lightningで払う」を押したら、サーバー側で BTCPay の Greenfield API を呼んで invoice を作る
+   - POST /api/v1/stores/{storeId}/invoices
+   - 通貨は SATS。支払い方法は Lightning だけ
+   - redirectURL に、このアプリの完了画面の URL を入れる
+2. 返ってきた checkoutLink に移動する（BTCPay の支払いページが開く）
+3. 支払い後に完了画面へ戻ってきたら、サーバー側で invoice の状態を取り直す
+   - GET /api/v1/stores/{storeId}/invoices/{invoiceId}
+   - status が Settled のときだけ「ありがとうございました」を出す。それ以外は「まだ支払いが確認できません」
+
+## 完了の条件
+- メニューで選んで「Lightningで払う」を押すと、BTCPay の支払いページに QR が出る
+- その invoice を Polar の alice の「支払う」で払うと、完了画面に注文番号が出る
+
+---
+
+# 全体を通して守ってほしいこと
+- パスワード・macaroon・API キーは .env に置き、コードに直接書かない。ブラウザにも出さない
+- BTCPay の API はサーバー側から呼ぶ（ブラウザから直接呼ばない）
+- 金額はサーバー側でメニューから計算する（ブラウザから送られた金額を信じない）</pre>
+  <p class="prompt-back"><a href="../">メニューへ戻る</a></p>
+</main>
+<footer class="site-footer">
+  cafe3104 レジのデモ。
+</footer>
+</body>
+</html>
