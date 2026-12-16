@@ -5,8 +5,8 @@ HTML、CSS、JavaScript だけで動き、サーバーもビルドも要りま�
 
 **実際の支払いは行われません。** 支払いページの QR は飾りの模様で、ウォレットで読み取っても支払えません。
 
-公開ページ：https://oshikawatkm.github.io/cafe3104-mock/
-このレジを作るときに AI に渡した依頼文：https://oshikawatkm.github.io/cafe3104-mock/prompt/
+- 公開ページ：https://oshikawatkm.github.io/cafe3104-mock/
+- このレジを作るときに AI に渡した依頼文：https://oshikawatkm.github.io/cafe3104-mock/prompt/
 
 ## 画面と動き
 
