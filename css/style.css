@@ -570,37 +570,3 @@ h1 {
 .checkout-timer span { font-family: var(--mono); font-weight: 700; }
 
 .checkout .pay { margin-bottom: 1rem; }
-
-/* ---------- prompt page ---------- */
-
-.prompt-lead {
-  color: var(--muted, #5b6168);
-  font-size: 0.9rem;
-  line-height: 1.7;
-  margin: 0 0 1.25rem;
-}
-
-.prompt-text {
-  margin: 0;
-  padding: 1.25rem;
-  background: #fff;
-  border: 1px solid var(--ink);
-  border-radius: 0.5rem;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.82rem;
-  line-height: 1.75;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  word-break: normal;
-  tab-size: 2;
-}
-
-.prompt-back {
-  margin: 1.5rem 0 0;
-  text-align: center;
-}
-
-.prompt-back a {
-  color: var(--ink);
-  font-weight: 700;
-}

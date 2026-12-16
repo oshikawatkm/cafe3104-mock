@@ -3,27 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0b0c">
-<title>このレジを作った依頼文 | cafe3104（デモ）</title>
-<link rel="stylesheet" href="../css/style.css">
+<title>依頼文 | cafe3104（デモ）</title>
 </head>
 <body>
-<p class="demo-bar">デモ版です。実際の支払いは行われません。</p>
-<header class="site-header">
-  <div class="snow" aria-hidden="true"></div>
-  <div class="site-header-inner">
-    <a class="brand" href="../" aria-label="cafe3104 メニューへ">
-      <span class="brand-cafe">Cafe</span>
-      <span class="brand-num">31<span class="brand-zero"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.5H11L10 22l9.5-12H13l.5-8Z" fill="currentColor"/></svg></span>4</span>
-    </a>
-    <span class="tagline">Tokyo Bitcoin Base</span>
-  </div>
-</header>
-<main>
-  <p class="eyebrow">Prompt</p>
-  <h1>このレジを作った依頼文</h1>
-  <p class="prompt-lead">本物のレジ（BTCPay Server と Polar の regtest につなぐ版）を作るときに、AI に最初に渡した依頼文です。原文のまま載せています。RPC のユーザー名とパスワードは Polar の初期値で、手元の regtest でだけ使うものです。</p>
-  <pre class="prompt-text"># やりたいこと
+<pre style="white-space: pre-wrap"># やりたいこと
 Tokyo Bitcoin Base のカフェ「cafe3104」のメニューを、Lightning で買えるシンプルなレジを作りたい。
 支払いの受け付けは BTCPay Server に任せ、それを手元の Polar（regtest）につなぐ。
 本番のビットコイン（mainnet）は絶対に使わない。regtest だけで完結させること。
@@ -123,10 +106,5 @@ Tokyo Bitcoin Base のカフェ「cafe3104」のメニューを、Lightning で�
 - パスワード・macaroon・API キーは .env に置き、コードに直接書かない。ブラウザにも出さない
 - BTCPay の API はサーバー側から呼ぶ（ブラウザから直接呼ばない）
 - 金額はサーバー側でメニューから計算する（ブラウザから送られた金額を信じない）</pre>
-  <p class="prompt-back"><a href="../">メニューへ戻る</a></p>
-</main>
-<footer class="site-footer">
-  cafe3104 レジのデモ。
-</footer>
 </body>
 </html>
