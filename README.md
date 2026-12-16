@@ -5,6 +5,8 @@ HTML、CSS、JavaScript だけで動き、サーバーもビルドも要りま�
 
 **実際の支払いは行われません。** 支払いページの QR は飾りの模様で、ウォレットで読み取っても支払えません。
 
+公開ページ：https://oshikawatkm.github.io/cafe3104-mock/
+
 ## 画面と動き
 
 1. **メニュー**（`index.html`）：商品と数量を選ぶと合計（sats）が出る。「Lightningで払う」で支払いページへ。
