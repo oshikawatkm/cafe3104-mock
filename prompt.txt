@@ -1,12 +1,4 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>依頼文 | cafe3104（デモ）</title>
-</head>
-<body>
-<pre style="white-space: pre-wrap"># やりたいこと
+# やりたいこと
 Tokyo Bitcoin Base のカフェ「cafe3104」のメニューを、Lightning で買えるシンプルなレジを作りたい。
 支払いの受け付けは BTCPay Server に任せ、それを手元の Polar（regtest）につなぐ。
 本番のビットコイン（mainnet）は絶対に使わない。regtest だけで完結させること。
@@ -39,7 +31,7 @@ Tokyo Bitcoin Base のカフェ「cafe3104」のメニューを、Lightning で�
 - REST：https://127.0.0.1:8083
 - admin macaroon と TLS 証明書は、あなた（AI）がコマンドで取ってくること
   - 場所：Polar の bob の「接続」タブに表示されるファイルパス
-    （例：~/.polar/networks/&lt;番号&gt;/volumes/lnd/bob/ の下）
+    （例：~/.polar/networks/<番号>/volumes/lnd/bob/ の下）
   - macaroon は HEX に変換して使う（例：xxd -p -c 1000 admin.macaroon）
   - 取った値は .env に入れ、画面やログには出さない
 
@@ -54,7 +46,7 @@ Tokyo Bitcoin Base のカフェ「cafe3104」のメニューを、Lightning で�
    - コンテナから PC 側の Polar に届くよう、ホスト名は host.docker.internal を使う
      （Linux なら extra_hosts に host-gateway を足す）
 2. bob の LND につなぐための BTCPay の接続文字列
-   - 形式：type=lnd-rest;server=&lt;REST の URL&gt;;macaroon=&lt;HEX&gt;;certthumbprint=&lt;指紋&gt;
+   - 形式：type=lnd-rest;server=<REST の URL>;macaroon=<HEX>;certthumbprint=<指紋>
    - REST の URL も、コンテナから届くように host.docker.internal を使う
    - 指紋は、TLS 証明書から openssl x509 -noout -fingerprint -sha256 で出し、コロンを除いた値
 3. 起動から、ストア作成・Lightning 接続までの手順（ブラウザで何を押すか）
@@ -105,6 +97,4 @@ Tokyo Bitcoin Base のカフェ「cafe3104」のメニューを、Lightning で�
 # 全体を通して守ってほしいこと
 - パスワード・macaroon・API キーは .env に置き、コードに直接書かない。ブラウザにも出さない
 - BTCPay の API はサーバー側から呼ぶ（ブラウザから直接呼ばない）
-- 金額はサーバー側でメニューから計算する（ブラウザから送られた金額を信じない）</pre>
-</body>
-</html>
+- 金額はサーバー側でメニューから計算する（ブラウザから送られた金額を信じない）
