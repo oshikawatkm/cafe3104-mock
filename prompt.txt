@@ -10,7 +10,6 @@ Tokyo Bitcoin Base のカフェ「cafe3104」のメニューを、Lightning で�
 - 分からない値は推測しないで、私に聞くこと
 
 # 今の環境
-- OS：Mac
 - Docker：インストール済み
 - Polar のネットワークが起動している
   - Bitcoin Core：backend1（alice がつながっている）、backend2（bob がつながっている）
